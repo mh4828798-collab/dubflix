@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DubFlix BD</title>
+<style>
+:root{--bg:#f5f3f8;--card:#fff;--text:#1b1822;--muted:#7a7390;--accent:#e11d48;--gold:#d99a0b;--line:#e6e1ee;
+box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0a12;--card:#17141f;--text:#f2eefa;--muted:#968fad;--accent:#fb4f73;--gold:#f5b73b;--line:#27222f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0a12;--card:#17141f;--text:#f2eefa;--muted:#968fad;--accent:#fb4f73;--gold:#f5b73b;--line:#27222f;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding:calc(env(safe-area-inset-top,0px) + 0px) 0 calc(76px + env(safe-area-inset-bottom,0px))}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 8px;display:flex;align-items:center;gap:10px}
+.logo{font-weight:800;font-size:22px;flex:1}
+.logo b{color:var(--accent)}
+.ico{background:var(--card);border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:50%;font-size:17px;cursor:pointer}
+.vip{background:linear-gradient(90deg,#f5b73b,#e8870e);color:#2a1a00;border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer}
+.sw{padding:4px 16px 8px}
+.s{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;font-family:inherit}
+.s:focus{outline:2px solid var(--accent)}
+.hero{margin:6px 16px 14px;border-radius:20px;min-height:300px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;cursor:pointer;position:relative;overflow:hidden}
+.hero small{background:rgba(0,0,0,.35);align-self:flex-start;border-radius:8px;padding:3px 9px;font-size:12px;margin-bottom:8px}
+.hero h2{margin:0 0 4px;font-size:26px}
+.hero p{margin:0 0 12px;opacity:.9;font-size:14px}
+.play{align-self:flex-start;background:#fff;color:#111;border:0;border-radius:999px;padding:10px 20px;font-weight:700;font-family:inherit;font-size:14px}
+.vb{margin:0 16px 8px;background:linear-gradient(100deg,#3a2a08,#1c1405);border:1px solid #6b4d10;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;color:#ffe9b0}
+.vb b{display:block;font-size:15px}.vb span{font-size:12px;opacity:.85}
+.sec{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 8px}
+.sec h3{margin:0;font-size:18px}
+.sec a{color:var(--muted);font-size:13px;cursor:pointer}
+.row{display:flex;gap:10px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.c{flex:none;width:112px;background:none;border:0;padding:0;text-align:left;color:inherit;font-family:inherit;cursor:pointer}
+.c.w{width:150px}
+.p{aspect-ratio:2/3;border-radius:12px;display:flex;align-items:flex-end;padding:8px;color:#fff;font-weight:700;font-size:14px;line-height:1.25;position:relative}
+.c.w .p{aspect-ratio:9/13}
+.tg{position:absolute;top:6px;left:6px;background:var(--accent);color:#fff;font-size:10px;padding:2px 6px;border-radius:5px}
+.nm{font-size:13px;margin-top:6px;font-weight:600}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px}
+.g .c{width:auto}
+.msg{margin:30px 16px;text-align:center;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 16px}
+.ttl{padding:8px 16px;font-size:20px;font-weight:700}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav div{max-width:520px;margin:0 auto;display:flex}
+.nav button{flex:1;background:none;border:0;color:var(--muted);padding:9px 0 8px;font-family:inherit;font-size:11px;cursor:pointer}
+.nav button i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}
+.nav button.on{color:var(--accent)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
+.sheet h2{margin:8px 0 4px}
+.sheet p{color:var(--muted);line-height:1.6;margin:6px 0}
+.eps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.eps a{display:block;text-align:center;padding:10px 0;border:1px solid var(--line);border-radius:10px;color:var(--text);text-decoration:none;font-size:14px}
+.eps a.lock{color:var(--muted)}
+.x{background:none;border:0;color:var(--muted);width:100%;padding:8px;font-family:inherit;font-size:15px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar"><div class="logo">DubFlix <b>BD</b></div><button class="ico" id="bell" aria-label="নোটিফিকেশন">🔔</button><button class="vip" id="vipb">VIP</button></div>
+  <div class="sw"><input class="s" id="q" type="search" placeholder="ড্রামা খুঁজুন…"></div>
+  <div id="view"></div>
+</div>
+<div class="nav"><div id="nav"></div></div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* ===== এখানে নিজের ড্রামা যোগ করুন =====
+ t=নাম, g=ধরন, eps=পর্ব সংখ্যা, d=বিবরণ, url=দেখার লিংক (আপনার নিজের বা অনুমতি পাওয়া ভিডিও),
+ grp: "new" নতুন, "pop" জনপ্রিয়, "short" শর্টস, rate=রেটিং */
+var D=[
+ {t:"নমুনা ড্রামা ১",g:"বাংলা ডাব রোমান্স",eps:30,rate:"8.5",grp:["new","pop"],d:"এখানে ড্রামার গল্পের ছোট বিবরণ লিখুন।",url:"#",c:["#e11d48","#4c0f24"]},
+ {t:"নমুনা ড্রামা ২",g:"হিন্দি ডাব থ্রিলার",eps:24,rate:"8.1",grp:["new"],d:"এখানে ড্রামার গল্পের ছোট বিবরণ লিখুন।",url:"#",c:["#6366f1","#23215e"]},
+ {t:"নমুনা ড্রামা ৩",g:"বাংলা ডাব পারিবারিক",eps:40,rate:"7.9",grp:["new","pop"],d:"এখানে ড্রামার গল্পের ছোট বিবরণ লিখুন।",url:"#",c:["#0ea5e9","#0a3a57"]},
+ {t:"নমুনা ড্রামা ৪",g:"ড্রামা সিরিজ",eps:18,rate:"8.3",grp:["pop"],d:"এখানে ড্রামার গল্পের ছোট বিবরণ লিখুন।",url:"#",c:["#f59e0b","#6b3a05"]},
+ {t:"নমুনা ড্রামা ৫",g:"বাংলা ডাব অ্যাকশন",eps:36,rate:"8.0",grp:["pop"],d:"এখানে ড্রামার গল্পের ছোট বিবরণ লিখুন।",url:"#",c:["#10b981","#064e3b"]},
+ {t:"নমুনা শর্ট ১",g:"শর্টস ড্রামা",eps:60,rate:"7.8",grp:["short"],d:"ছোট ছোট পর্বের শর্ট ড্রামা।",url:"#",c:["#a855f7","#3b1366"]},
+ {t:"নমুনা শর্ট ২",g:"শর্টস ড্রামা",eps:45,rate:"8.2",grp:["short"],d:"ছোট ছোট পর্বের শর্ট ড্রামা।",url:"#",c:["#ef4444","#661616"]},
+ {t:"নমুনা শর্ট ৩",g:"শর্টস ড্রামা",eps:52,rate:"7.7",grp:["short"],d:"ছোট ছোট পর্বের শর্ট ড্রামা।",url:"#",c:["#14b8a6","#0d4540"]}
+];
+var FREE=3; /* প্রথম কয়টা পর্ব ফ্রি, বাকিগুলো VIP */
+var tab="home",term="";
+var view=document.getElementById("view");
+function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d];});}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+function card(x,wide,tag){
+  var b=el("button","c"+(wide?" w":""));
+  var p=el("div","p",x.t);p.style.background="linear-gradient(160deg,"+x.c[0]+","+x.c[1]+")";
+  if(tag)p.appendChild(el("span","tg",tag));
+  b.appendChild(p);b.appendChild(el("div","nm",x.t));
+  b.onclick=function(){openSheet(x);};return b;
+}
+function section(title,items,wide,tag){
+  var f=document.createDocumentFragment();
+  var s=el("div","sec");s.appendChild(el("h3","",title));
+  var a=el("a","","সব দেখুন →");a.onclick=function(){setTab("gallery");};s.appendChild(a);
+  f.appendChild(s);
+  var r=el("div","row");items.forEach(function(x){r.appendChild(card(x,wide,tag));});
+  f.appendChild(r);return f;
+}
+function grp(k){return D.filter(function(x){return x.grp.indexOf(k)>-1;});}
+function render(){
+  view.innerHTML="";
+  if(term){
+    var res=D.filter(function(x){return x.t.toLowerCase().indexOf(term)>-1;});
+    view.appendChild(el("div","ttl","খোঁজার ফলাফল"));
+    if(!res.length){view.appendChild(el("div","msg","কিছু পাওয়া যায়নি"));return;}
+    var g=el("div","g");res.forEach(function(x){g.appendChild(card(x));});view.appendChild(g);return;
+  }
+  if(tab==="home"){
+    var h=D[0];
+    var hero=el("div","hero");hero.style.background="linear-gradient(170deg,"+h.c[0]+","+h.c[1]+")";
+    hero.appendChild(el("small","","হট স্পটলাইট • ★ "+bn(h.rate)));
+    hero.appendChild(el("h2","",h.t));hero.appendChild(el("p","",h.g));
+    hero.appendChild(el("button","play","▶ দেখুন"));
+    hero.onclick=function(){openSheet(h);};
+    view.appendChild(hero);
+    var vb=el("div","vb");vb.appendChild(el("div","","⭐"));
+    var t=el("div");t.appendChild(el("b","","DubFlix BD VIP"));t.appendChild(el("span","","বিজ্ঞাপন নেই • HD • সব পর্ব আনলক"));
+    vb.appendChild(t);vb.onclick=vip;view.appendChild(vb);
+    view.appendChild(section("নতুন যোগ হয়েছে",grp("new"),false,"নতুন"));
+    view.appendChild(section("জনপ্রিয় সিরিজ",grp("pop"),true));
+    view.appendChild(section("শর্টস ড্রামা",grp("short"),false));
+  }else if(tab==="short"){
+    view.appendChild(el("div","ttl","শর্ট ড্রামা"));
+    var g1=el("div","g");grp("short").forEach(function(x){g1.appendChild(card(x));});view.appendChild(g1);
+  }else if(tab==="gallery"){
+    view.appendChild(el("div","ttl","গ্যালারি"));
+    var g2=el("div","g");D.forEach(function(x){g2.appendChild(card(x));});view.appendChild(g2);
+  }else if(tab==="download"){
+    view.appendChild(el("div","msg","ডাউনলোড সুবিধা শীঘ্রই আসছে"));
+  }else{
+    view.appendChild(el("div","msg","আপনার প্রোফাইল ও VIP সদস্যতা এখানে দেখা যাবে (শীঘ্রই আসছে)"));
+  }
+}
+var NAV=[["home","⌂","হোম"],["short","▶","শর্ট"],["gallery","▦","গ্যালারি"],["download","⤓","ডাউনলোড"],["me","☺","আমি"]];
+var nav=document.getElementById("nav");
+function setTab(t){tab=t;term="";document.getElementById("q").value="";
+  [].forEach.call(nav.children,function(b){b.classList.toggle("on",b.dataset.t===t);});render();window.scrollTo(0,0);}
+NAV.forEach(function(n){var b=el("button");b.dataset.t=n[0];var i=el("i","",n[1]);b.appendChild(i);b.appendChild(document.createTextNode(n[2]));b.onclick=function(){setTab(n[0]);};nav.appendChild(b);});
+document.getElementById("q").oninput=function(e){term=e.target.value.trim().toLowerCase();render();};
+var modal=document.getElementById("modal"),sheet=document.getElementById("sheet");
+function closeM(){modal.classList.remove("open");}
+modal.onclick=function(e){if(e.target===modal)closeM();};
+function openSheet(x){
+  sheet.innerHTML="";
+  sheet.appendChild(el("h2","",x.t));
+  sheet.appendChild(el("p","","★ "+bn(x.rate)+" • "+x.g+" • "+bn(x.eps)+" পর্ব"));
+  sheet.appendChild(el("p","",x.d));
+  var e=el("div","eps");
+  for(var i=1;i<=x.eps&&i<=30;i++){
+    var a=el("a",i>FREE?"lock":"",(i>FREE?"🔒":"")+bn(i));
+    if(i<=FREE){a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";}else{a.href="#";a.onclick=function(ev){ev.preventDefault();vip();};}
+    e.appendChild(a);
+  }
+  sheet.appendChild(e);
+  var c=el("button","x","বন্ধ করুন");c.onclick=closeM;sheet.appendChild(c);
+  modal.classList.add("open");
+}
+function vip(){
+  sheet.innerHTML="";
+  sheet.appendChild(el("h2","","⭐ DubFlix BD VIP"));
+  sheet.appendChild(el("p","","বিজ্ঞাপন ছাড়া, HD কোয়ালিটিতে সব পর্ব আনলক। VIP প্ল্যান শীঘ্রই চালু হবে।"));
+  var c=el("button","x","ঠিক আছে");c.onclick=closeM;sheet.appendChild(c);
+  modal.classList.add("open");
+}
+document.getElementById("vipb").onclick=vip;
+document.getElementById("bell").onclick=function(){sheet.innerHTML="";sheet.appendChild(el("h2","","🔔 নোটিফিকেশন"));sheet.appendChild(el("p","","এখনো কোনো নতুন নোটিফিকেশন নেই।"));var c=el("button","x","বন্ধ করুন");c.onclick=closeM;sheet.appendChild(c);modal.classList.add("open");};
+setTab("home");
+</script>
+</body>
+</html>
